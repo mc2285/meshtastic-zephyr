@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package meshtastic;
+
+option csharp_namespace = "Meshtastic.Protobufs";
+option go_package = "github.com/meshtastic/go/generated";
+option java_outer_classname = "TelemetryProtos";
+option java_package = "org.meshtastic.proto";
+option swift_prefix = "";
+
+message SINRCtrl {
+    /*
+     * SHA256_HMAC(MSG || TARGET_ADDR || REF_ID, SECRET)[0:64]
+     */
+    fixed64 authcode = 1;
+
+    /*
+     * A randomly selected request identifier used for distinguishing the response
+     */
+    fixed32 refId = 2;
+
+    oneof variant {
+        TimeMgmt time_mgmt = 3;
+        SettingsMgmt settings_mgmt = 4;
+    }
+}
+
+message TimeMgmt {
+    bool set_time = 1;
+
+    /*
+     * set_time = false -> PING if no timestamp, PONG has local_time.
+     * If set_time = true -> imperative wallclock update
+     */
+    optional fixed64 timestamp = 2;
+}
+
+message SettingsMgmt {
+    /*
+     * Absence of all fields indicates a settings query.
+     * Otherwise any number of fields may be present
+     */
+
+    /*
+     * Updates environmental metrics delivery interval
+     */
+    optional uint32 environ_interval_sec = 1;
+
+    /*
+     * Updates how long to open the valve for
+     */
+    optional uint32 valve_open_secs = 2;
+
+    /*
+     * Updates valve opening interval.
+     * Maximum is 7 * 24 * 60 * 60.
+     * New interval instantly replaces the previous one
+     * and starts the first countdown.
+     */
+    optional uint32 valve_interval_secs = 3;
+}

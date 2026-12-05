@@ -279,6 +279,11 @@ enum PortNum {
   ATAK_FORWARDER = 257;
 
   /*
+   * Custom agricultural system controll message port
+   */
+  SINR_APP = 420;
+
+  /*
    * Currently we limit port nums to no higher than this value
    */
   MAX = 511;

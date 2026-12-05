@@ -20,6 +20,8 @@ if(CONFIG_MESHTASTIC)
     proto/meshtastic/telemetry.proto
     proto/meshtastic/xmodem.proto
     proto/meshtastic/mesh.proto
+    # Custom protocol defs
+    proto/meshtastic/sinr.proto
   )
   if(CONFIG_MESHTASTIC_MQTT)
     list(APPEND MESHTASTIC_NANOPB_PROTOS proto/meshtastic/mqtt.proto)
