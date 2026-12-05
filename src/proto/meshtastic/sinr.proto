@@ -10,14 +10,14 @@ option swift_prefix = "";
 
 message SINRCtrl {
     /*
-     * SHA256_HMAC(MSG || TARGET_ADDR || SRC_ADDR || SEQ_NUM || REF_ID , SECRET)[0:64]
+     * SHA256_HMAC(len(MSG) || MSG || TARGET_ADDR || SRC_ADDR || SEQ_NUM || REF_ID , SECRET)[0:64]
      */
     fixed64 authcode = 1;
 
      /*
      * A monotonous sequence number
      */
-    uint32 seqNum = 2;
+    fixed32 seqNum = 2;
 
     /*
      * A randomly selected request identifier used for distinguishing the response
