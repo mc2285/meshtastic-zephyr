@@ -10,18 +10,23 @@ option swift_prefix = "";
 
 message SINRCtrl {
     /*
-     * SHA256_HMAC(MSG || TARGET_ADDR || REF_ID, SECRET)[0:64]
+     * SHA256_HMAC(MSG || TARGET_ADDR || SRC_ADDR || SEQ_NUM || REF_ID , SECRET)[0:64]
      */
     fixed64 authcode = 1;
+
+     /*
+     * A monotonous sequence number
+     */
+    uint32 seqNum = 2;
 
     /*
      * A randomly selected request identifier used for distinguishing the response
      */
-    fixed32 refId = 2;
+    fixed32 refId = 3;
 
     oneof variant {
-        TimeMgmt time_mgmt = 3;
-        SettingsMgmt settings_mgmt = 4;
+        TimeMgmt time_mgmt = 4;
+        SettingsMgmt settings_mgmt = 5;
     }
 }
 
