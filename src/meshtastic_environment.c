@@ -73,9 +73,18 @@ static const struct device *const mt_env_soil_temp = DEVICE_DT_GET(DT_ALIAS(soil
 #define MT_ENV_HAS_SOIL_TEMP 0
 #endif
 
+#if DT_NODE_HAS_STATUS(DT_ALIAS(rainfall0), okay)
+#define MT_ENV_HAS_RAINFALL 1
+#define MT_ENV_RAINFALL_CHANNEL_1H  SENSOR_CHAN_PRIV_START + 10
+#define MT_ENV_RAINFALL_CHANNEL_24H SENSOR_CHAN_PRIV_START + 11
+static const struct device *const mt_env_rainfall = DEVICE_DT_GET(DT_ALIAS(rainfall0));
+#else
+#define MT_ENV_HAS_RAINFALL 0
+#endif
+
 #define MT_ENV_ANY                                                                                 \
 	(MT_ENV_HAS_TEMP || MT_ENV_HAS_HUM || MT_ENV_HAS_PRESS || MT_ENV_HAS_GAS ||                \
-	 MT_ENV_HAS_LIGHT)
+	 MT_ENV_HAS_LIGHT || MT_ENV_HAS_SOIL_TEMP || MT_ENV_HAS_RAINFALL)
 
 #if MT_ENV_ANY
 static bool mt_env_read(const struct device *dev, enum sensor_channel chan, float scale, float *out)
@@ -163,6 +172,19 @@ int meshtastic_collect_environment(meshtastic_EnvironmentMetrics *m)
 		count++;
 	}
 #endif
+#if MT_ENV_HAS_RAINFALL
+	if (mt_env_read(mt_env_rainfall, MT_ENV_RAINFALL_CHANNEL_1H, 1.0f, &m->rainfall_1h)) {
+		m->has_rainfall_1h = true;
+		LOG_DBG("Collected rainfall 1h: %f mm", (double)m->rainfall_1h);
+		count++;
+	}
+	if (mt_env_read(mt_env_rainfall, MT_ENV_RAINFALL_CHANNEL_24H, 1.0f, &m->rainfall_24h)) {
+		m->has_rainfall_24h = true;
+		LOG_DBG("Collected rainfall 24h: %f mm", (double)m->rainfall_24h);
+		count++;
+	}
+#endif
+
 	return (count == 0) ? -ENODEV : count;
 #else
 	return -ENODEV;
