@@ -73,11 +73,11 @@ static const struct device *const mt_env_soil_temp = DEVICE_DT_GET(DT_ALIAS(soil
 #define MT_ENV_HAS_SOIL_TEMP 0
 #endif
 
-#if DT_NODE_HAS_STATUS(DT_ALIAS(rainfall0), okay)
+#if DT_NODE_HAS_STATUS(DT_ALIAS(rain_counter0), okay)
 #define MT_ENV_HAS_RAINFALL 1
 #define MT_ENV_RAINFALL_CHANNEL_1H  SENSOR_CHAN_PRIV_START + 10
 #define MT_ENV_RAINFALL_CHANNEL_24H SENSOR_CHAN_PRIV_START + 11
-static const struct device *const mt_env_rainfall = DEVICE_DT_GET(DT_ALIAS(rainfall0));
+static const struct device *const mt_env_rainfall = DEVICE_DT_GET(DT_ALIAS(rain_counter0));
 #else
 #define MT_ENV_HAS_RAINFALL 0
 #endif
