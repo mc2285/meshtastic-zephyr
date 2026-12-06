@@ -10,7 +10,17 @@ option swift_prefix = "";
 
 message SINRCtrl {
     /*
-     * SHA256_HMAC(len(MSG) || MSG || TARGET_ADDR || SRC_ADDR || SEQ_NUM || REF_ID , SECRET)[0:64]
+     * authcode = SHA256_HMAC(
+     *     le32(TYPE) || le32(FLAGS) || le32(len(MSG)) || MSG ||
+     *     le32(TARGET_ADDR) || le32(SRC_ADDR) || le32(SEQ_NUM) ||
+     *     le32(REF_ID), SECRET)[0:64]
+     *
+     * MSG is the serialized TimeMgmt or SettingsMgmt sub-message, not the
+     * outer SINRCtrl.  TYPE is the oneof field number (4 = TimeMgmt,
+     * 5 = SettingsMgmt).  FLAGS bit 0 is `response`.  TYPE and FLAGS are
+     * covered by the MAC so the variant cannot be swapped for another one
+     * with identical payload bytes, and a reply cannot be replayed as a
+     * command.  The digest's first 8 bytes are stored little-endian.
      */
     fixed64 authcode = 1;
 
@@ -23,6 +33,12 @@ message SINRCtrl {
      * A randomly selected request identifier used for distinguishing the response
      */
     fixed32 refId = 3;
+
+    /*
+     * Set on a reply to a request originated by the peer.  Authenticated by
+     * the authcode; a message carrying it must not be executed as a command.
+     */
+    bool response = 6;
 
     oneof variant {
         TimeMgmt time_mgmt = 4;
