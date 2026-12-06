@@ -38,11 +38,11 @@ message SINRCtrl {
      * Set on a reply to a request originated by the peer.  Authenticated by
      * the authcode; a message carrying it must not be executed as a command.
      */
-    bool response = 6;
+    bool response = 4;
 
     oneof variant {
-        TimeMgmt time_mgmt = 4;
-        SettingsMgmt settings_mgmt = 5;
+        TimeMgmt time_mgmt = 5;
+        SettingsMgmt settings_mgmt = 6;
     }
 }
 
